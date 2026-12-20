@@ -73,8 +73,10 @@ phase1_production_launcher.py                  (the actual __main__)
 │       patches: save_member_to_sheet, send_approval_dm, button_callback
 ├─ import phase1_healthcheck        (no-op; already imported above)
 ├─ import membership_approval_patch (no-op; already imported above)
-└─ import device_reset_patch        (NEW — nothing else imports this file)
-    patches: CommandHandler, resetdevice_cmd, ExtBot.set_my_commands
+├─ import device_reset_patch        (nothing else imports this file)
+│   patches: CommandHandler, resetdevice_cmd, ExtBot.set_my_commands
+└─ import guide_patch               (NEW — nothing else imports this file)
+    patches: CommandHandler, button_callback, guide_cmd
 ```
 
 ## Who actually wins, per patched name
@@ -85,13 +87,13 @@ the registered callback) or just passes through to the layer under it.
 
 | Name | Live implementation | Notes |
 |---|---|---|
-| `CommandHandler` | `device_reset_patch.py` (outermost wrapper) | Only special-cases `resetpass`→adds `resetdevice` alias. Everything else passes through to the layer it wrapped (`phase1_final_pilot.py` at the time it ran), and so on down the chain. |
+| `CommandHandler` | `guide_patch.py` (outermost wrapper) | Only special-cases `start`→registers `[start, admin, myadmin, help]` with its own router (delegating /start, /admin, /myadmin to queue_launcher's router unchanged, /help opens 📖 JACC လမ်းညွှန်). Everything else passes through to `device_reset_patch.py` and so on down the chain. |
 | `mypassword_cmd` | `queue_launcher.py` | The only wrapper anywhere in the chain that special-cases `"mypassword"` after queue_launcher's own patch runs. `sitecustomize.py` and `usercustomize.py` both define a `mypassword_cmd` too, but both are shadowed — neither is what actually answers `/mypassword`. |
 | `mystatus_cmd` | `sitecustomize.py` | **Not** shadowed — no later file patches this name. This is the one genuinely live piece of `sitecustomize.py`. |
 | `brokers_cmd` | `queue_launcher.py` | Re-patched by `admin_launcher.py` then `queue_launcher.py`; queue_launcher's is last. |
 | `save_member_to_sheet` | `membership_approval_patch.py` | Patched by `queue_launcher.py` then `membership_approval_patch.py`; the latter is imported later inside queue_launcher.py's own bottom-of-file imports. |
 | `send_approval_dm` | `membership_approval_patch.py` | Same ordering as above. |
-| `button_callback` | `membership_approval_patch.py` | Patched by `bot_core.py` → `completion_launcher.py` → `membership_approval_patch.py`, in that order. |
+| `button_callback` | `guide_patch.py` (outermost) | Patched by `bot_core.py` → `completion_launcher.py` → `membership_approval_patch.py` → `guide_patch.py`. guide_patch only intercepts `jaccguide:` callbacks and delegates everything else to membership_approval_patch's version. |
 | `submit_request` | `bot.py` | Patched by `bot_core.py` then `bot.py`; nothing later touches it. |
 | `available_cmd` / `busy_cmd` | `phase1_broker_sync.py` | Patched by `bot_core.py` then `phase1_broker_sync.py`. |
 | `cancelrequest_cmd` | `admin_launcher.py` | Patched by `bot.py` then `admin_launcher.py`. |
