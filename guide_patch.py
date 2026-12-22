@@ -10,7 +10,7 @@ What it adds (nothing existing is removed, reordered, or renamed):
 - /help (behind-the-scenes command, deliberately NOT added to the Telegram
   command Menu — SSB asked for it to be visible on entering the bot instead)
   opens the same topic list.
-- Eight topic buttons; each topic shows step-by-step Burmese text, a start
+- Nine topic buttons; each topic shows step-by-step Burmese text, a start
   button that opens the existing flow it names, and a back button.
 
 Topic start buttons resolve the live (patched) handler functions from
@@ -44,7 +44,26 @@ _TOPICS: dict[str, tuple[str, str, str, list[tuple[str, str]]]] = {
         "⚠️ Member အသစ် payment နဲ့ Renew payment မရောပါနဲ့။ "
         "ရှိပြီးသား Member ဆိုရင် /renew ပဲ သုံးပါ။ "
         "Payment မှားပို့မိပါက refund/repayment စစ်ဆေးမှု ကြာနိုင်ပါတယ်။",
-        [("▶️ Member အသစ် စဝင်ရန်", "newmember_cmd")],
+        [("▶️ Member အသစ် စဝင်ရန်", "newmember_cmd"),
+         ("📦 Standard နဲ့ Web Premium ဘာကွာလဲ", "topic:packages")],
+    ),
+    "packages": (
+        "📦 Standard နဲ့ Web Premium ဘာကွာလဲ",
+        "📦 Standard နဲ့ Web Premium ဘာကွာလဲ",
+        "📱 Standard — Telegram Channel ဝင်ပြီး လေလံကားတွေ ကြည့်နိုင်ပါတယ်။ "
+        "Web App မပါပါ။\n"
+        "• 1 လ — 15,000 ks\n"
+        "• 2 လ — 30,000 ks\n"
+        "• 3 လ — 40,000 ks\n"
+        "• 5 လ — 70,000 ks\n\n"
+        "💎 Web Premium — Channel အပြင် Web App ပါ သုံးနိုင်ပါတယ်။ "
+        "Password ပေးပါမယ်။\n"
+        "• 1 လ — 30,000 ks\n"
+        "• 2 လ — 55,000 ks\n"
+        "• 3 လ — 80,000 ks\n\n"
+        "Channel ပဲ ကြည့်ချင်ရင် Standard၊ Web App ပါ သုံးချင်ရင် "
+        "Web Premium ရွေးပါ။",
+        [("▶️ Member အသစ် ဝင်ရန်", "newmember_cmd")],
     ),
     "renew": (
         "🔄 Membership သက်တမ်း ဘယ်လိုတိုးရမလဲ",
@@ -100,7 +119,8 @@ _TOPICS: dict[str, tuple[str, str, str, list[tuple[str, str]]]] = {
         "Slip ကို ဒီ Bot ထဲမှာပဲ ပို့ပါ။\n"
         "အဆင့် ၄ — Admin အတည်ပြုပြီးရင် Package အသစ် အသက်ဝင်ပါမယ်။\n\n"
         "⚠️ ငွေမလွှဲခင် Package၊ Amount၊ Receiver မှန်မမှန် စစ်ပါ။",
-        [("▶️ Package ပြောင်းရန်", "upgrade_cmd")],
+        [("▶️ Package ပြောင်းရန်", "upgrade_cmd"),
+         ("📦 Standard နဲ့ Web Premium ဘာကွာလဲ", "topic:packages")],
     ),
     "webapp": (
         "🌐 Web / App ဘယ်လိုဝင်ရမလဲ",
@@ -108,7 +128,7 @@ _TOPICS: dict[str, tuple[str, str, str, list[tuple[str, str]]]] = {
         "Web သုံးချင်ရင် \"Web App link\" နှိပ်ပါ။\n"
         "ဖုန်း App သုံးချင်ရင် \"App Download\" နှိပ်ပါ (Android + iPhone)။\n"
         "ဝင်တဲ့အခါ ကိုယ့် Member Password သုံးပါ။ "
-        "မေ့ရင် လမ်းညွှန် ခေါင်းစဉ် ၇ (Password / Promo Code) ကြည့်ပါ။",
+        "မေ့ရင် လမ်းညွှန် ခေါင်းစဉ် ၈ (Password / Promo Code) ကြည့်ပါ။",
         [
             ("▶️ Web App link", "web_link"),
             ("▶️ App Download", "app_link"),
@@ -140,6 +160,7 @@ _TOPICS: dict[str, tuple[str, str, str, list[tuple[str, str]]]] = {
 
 _TOPIC_ORDER = [
     "newmember",
+    "packages",
     "renew",
     "channel",
     "carrequest",
@@ -166,7 +187,12 @@ def _topic_keyboard(key: str):
     rows = [
         [
             _legacy.InlineKeyboardButton(
-                label, callback_data=f"{_CALLBACK_PREFIX}go:{fn_name}"
+                label,
+                callback_data=(
+                    f"{_CALLBACK_PREFIX}{fn_name}"
+                    if fn_name.startswith("topic:")
+                    else f"{_CALLBACK_PREFIX}go:{fn_name}"
+                ),
             )
         ]
         for label, fn_name in _TOPICS[key][3]
