@@ -1,0 +1,69 @@
+/* JACC Phase 1+2 UI — additive layer. Does not replace existing styles. */
+:root{--jacc-navy:#0f2040;--jacc-navy-2:#162e5c;--jacc-red:#c1272d}
+html{font-family:'Outfit','Noto Sans Myanmar','Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif}
+body{font-family:'Outfit','Noto Sans Myanmar','Noto Sans SC','PingFang SC','Microsoft YaHei',-apple-system,sans-serif}
+/* Myanmar / Chinese readability: taller line-height, no tight tracking */
+.login-hint,.login-remember-control,.login-remember-note,.dashboard-hero-sub,
+.request-bridge-copy,.saved-search-subtitle,.member-card-sub,.card-meta,
+.jacc-home-ai-note,.estimate-note,.japan-source-note{line-height:1.85;letter-spacing:0}
+p,li,td,.car-body,.member-detail-value{line-height:1.7}
+/* Language switcher */
+.jacc-lang{display:inline-flex;gap:2px;background:rgba(15,32,64,.07);border:1px solid var(--line,#e7e5e4);border-radius:999px;padding:3px}
+.jacc-lang button{border:0;background:transparent;font:inherit;font-size:12px;font-weight:700;color:#526987;padding:6px 10px;border-radius:999px;cursor:pointer;min-height:34px;line-height:1.4}
+.jacc-lang button.on{background:var(--jacc-navy);color:#fff}
+.jacc-lang-login{position:absolute;top:14px;right:14px;z-index:5;background:rgba(255,255,255,.9)}
+/* Clearer navy/red accents */
+.header{background:linear-gradient(90deg,#fff, #f4f7fc)}
+.header-title{color:var(--jacc-navy)}
+.sidebar{background:linear-gradient(180deg,var(--jacc-navy) 0%,#0a1730 100%)}
+.nav-item.active{background:rgba(193,39,45,.18);border-color:rgba(193,39,45,.45)}
+.tab.active{color:var(--jacc-red);border-bottom-color:var(--jacc-red)}
+.card{border-radius:16px}
+.btn{min-height:40px}
+.btn-primary{background:var(--jacc-red)}
+/* Mobile bottom navigation: 5 items, safe-area, larger tap targets */
+.mobile-bottom-nav{display:none}
+@media(max-width:900px){
+  .mobile-bottom-nav{display:grid!important;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:400;
+    background:rgba(255,255,255,.97);border-top:1px solid #dfe7f2;box-shadow:0 -6px 24px rgba(15,32,64,.10);
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .mobile-nav-item{border:0;background:none;font:inherit;font-size:11.5px;font-weight:600;color:#64748f;min-height:56px;
+    border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.45;cursor:pointer}
+  .mobile-nav-icon{font-size:20px;line-height:1.2}
+  .mobile-nav-item.active{color:var(--jacc-red);background:#fff0f1;font-weight:800}
+  .content{padding-bottom:104px!important}
+  .tab-bar{display:none!important}
+  .header-actions .jacc-lang button{padding:6px 7px}
+  /* Sticky filter card in Explorer */
+  #tab-explorer>.card:first-child{position:sticky;top:0;z-index:60;box-shadow:0 8px 24px rgba(15,32,64,.12)}
+  .kpi-grid{grid-template-columns:1fr 1fr!important}
+  .dashboard-recent-grid{grid-template-columns:1fr 1fr!important}
+}
+/* Skeleton shimmer for existing .sk placeholders */
+.sk{background:linear-gradient(90deg,#e5ebf5,#f7f9fc,#e5ebf5)!important;background-size:200% 100%!important;animation:jaccShimmer 1.2s infinite;border-radius:10px}
+@keyframes jaccShimmer{to{background-position:-200% 0}}
+.empty{padding:34px 16px;text-align:center;color:#64748f;line-height:1.8}
+/* Polished car cards + grade badges */
+.car-card{border-radius:18px!important;overflow:hidden;border:1px solid #e0e7f2;box-shadow:0 4px 16px rgba(15,32,64,.06);transition:transform .18s,box-shadow .18s}
+.car-card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(15,32,64,.12)}
+.car-model{font-size:16px!important;font-weight:800;color:var(--jacc-navy);line-height:1.5}
+.car-price{font-size:18px!important;font-weight:900;color:var(--jacc-red)}
+.car-spec{display:inline-block;background:#eef3fa;color:#33507e;border-radius:999px;padding:2px 9px;margin:0 5px 5px 0;font-size:12px;line-height:1.7}
+.jacc-grade{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800;line-height:1.7;margin:0 5px 5px 0}
+.jacc-grade.good{background:#dcf5e5;color:#13713a}.jacc-grade.warn{background:#fff0d6;color:#966000}
+.jacc-grade.bad{background:#ffe0e2;color:#b51f2a}.jacc-grade.none{background:#eef3fa;color:#526987}
+.jacc-compare-check{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:#33507e;cursor:pointer;min-height:40px}
+.jacc-compare-check input{width:21px;height:21px;accent-color:var(--jacc-red)}
+/* Compare tray + modal */
+.jacc-tray{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;width:min(430px,calc(100% - 24px));z-index:450;
+  background:var(--jacc-navy);color:#fff;border-radius:17px;padding:12px 14px;display:none;justify-content:space-between;align-items:center;box-shadow:0 12px 32px rgba(0,0,0,.28);line-height:1.6}
+.jacc-tray.on{display:flex}
+.jacc-tray button{background:#fff;color:var(--jacc-navy);border:0;border-radius:11px;font:inherit;font-weight:800;padding:10px 15px;cursor:pointer;min-height:44px}
+.jacc-modal{position:fixed;inset:0;z-index:600;background:rgba(10,20,40,.55);display:none;align-items:flex-end;justify-content:center}
+.jacc-modal.on{display:flex}
+.jacc-sheet{background:#fff;width:min(680px,100%);max-height:88dvh;overflow:auto;border-radius:22px 22px 0 0;padding:20px;line-height:1.75}
+.jacc-sheet h2{color:var(--jacc-navy);font-size:20px;margin:0 0 12px;line-height:1.5}
+.jacc-sheet table{width:100%;border-collapse:collapse;font-size:14px}
+.jacc-sheet td,.jacc-sheet th{padding:10px 8px;border-bottom:1px solid #e5ebf4;text-align:left;vertical-align:top}
+.jacc-close{width:100%;margin-top:16px;border:0;border-radius:14px;background:var(--jacc-red);color:#fff;font:inherit;font-weight:800;padding:13px;min-height:50px;cursor:pointer}
+@media(min-width:901px){.jacc-modal{align-items:center}.jacc-sheet{border-radius:22px}.jacc-tray{bottom:24px}}
