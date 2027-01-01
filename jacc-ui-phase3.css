@@ -1,0 +1,23 @@
+/* JACC Phase 3 additive styles */
+.jacc3-panel{background:var(--surface,#fff);border:1px solid var(--line,#e0e7f2);border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 4px 16px rgba(16,42,82,.06);line-height:1.75}
+.jacc3-head{font-weight:850;font-size:16px;margin-bottom:8px;color:var(--ink-1,#13233f)}
+.jacc3-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.jacc3-grid>div{background:var(--surface-2,#f5f7fb);border-radius:13px;padding:10px}
+.jacc3-grid span{display:block;font-size:11px;color:var(--ink-4,#64748f)}
+.jacc3-grid strong{font-size:16px;color:#b51f2a}
+.jacc3-meta{font-size:12.5px;color:var(--ink-4,#64748f);margin-top:8px}
+.jacc3-conf{font-weight:800;border-radius:999px;padding:1px 9px}
+.jacc3-conf.strong{background:#dcf5e5;color:#13713a}
+.jacc3-conf.medium{background:#fff0d6;color:#966000}
+.jacc3-conf.weak{background:#ffe0e2;color:#b51f2a}
+.jacc3-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.jacc3-btn{border:1px solid #ccd8ea;background:#fff;color:#13233f;border-radius:13px;font:inherit;font-weight:800;min-height:48px;padding:10px 16px;cursor:pointer;flex:1}
+.jacc3-btn.primary{background:#c1272d;border-color:#c1272d;color:#fff}
+.jacc3-card-btn{width:100%;margin-top:10px;min-height:44px}
+.jacc3-alert-toggle{display:flex;gap:12px;align-items:flex-start;background:#fff7df;border:1px solid #f0d48a;border-radius:14px;padding:12px 14px;margin:12px;cursor:pointer;line-height:1.65}
+.jacc3-alert-toggle input{width:24px;height:24px;accent-color:#c1272d;flex:none;margin-top:3px}
+.jacc3-alert-badge{background:#102a52;color:#fff;border-radius:13px;padding:11px 14px;margin:0 12px 12px;font-weight:700;line-height:1.65}
+.jacc3-expiry{display:inline-flex;align-items:center;background:#dcf5e5;color:#13713a;border-radius:999px;padding:4px 11px;font-size:12px;font-weight:800;white-space:nowrap}
+.jacc3-expiry.urgent{background:#ffe0e2;color:#b51f2a}
+.jacc3-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:13000;background:#13233f;color:#fff;border-radius:13px;padding:11px 16px;max-width:90vw;text-align:center;line-height:1.65}
+@media(max-width:600px){.jacc3-grid{grid-template-columns:1fr 1fr}.jacc3-actions{flex-direction:column}}
