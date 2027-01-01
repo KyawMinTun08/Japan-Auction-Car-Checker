@@ -6,7 +6,7 @@ This repository now includes an Android WebView wrapper in `android-app/`.
 
 - App name: Japan Auction Car Checker
 - Package: `com.kyawmintun.jacc`
-- Version: `1.02` (`versionCode` 102)
+- Version: `1.08` (`versionCode` 108)
 - Website: `https://kyawmintun08.github.io/Japan-Auction-Car-Checker/`
 
 ## Features
