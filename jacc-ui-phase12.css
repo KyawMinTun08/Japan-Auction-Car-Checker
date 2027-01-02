@@ -83,3 +83,35 @@ p,li,td,.car-body,.member-detail-value{line-height:1.7}
     padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
   .login-card{margin-top:auto;margin-bottom:auto;padding-top:58px}
 }
+
+/* Mobile header + bottom-nav fit fix (2027-01-02, round 2).
+   Root causes: this stylesheet loads BEFORE index.html's inline <style>,
+   so the inline repeat(4,1fr) bottom-nav grid beat repeat(5,1fr) here and
+   "More" wrapped to a second row; and the language toggle injected into
+   .header-actions squeezed the brand title to "Japan A...".
+   !important below is deliberate and scoped to header/nav only. */
+@media(max-width:900px){
+  .header{padding-left:8px!important;padding-right:8px!important;gap:6px!important}
+  #mobileMenuBtn{width:34px!important;height:34px!important;flex:0 0 34px}
+  .header-brand{gap:6px!important;min-width:0}
+  .header-mark{width:28px!important;height:28px!important;flex:0 0 28px}
+  .header-tag{display:none!important}
+  .header-title{font-size:13px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .header-actions{gap:4px!important;flex-shrink:0}
+  .header-actions .jacc-lang{padding:2px;gap:1px}
+  .header-actions .jacc-lang button{padding:4px 5px!important;font-size:11px;min-height:30px}
+  .header-actions .btn{padding:6px 8px!important}
+  #installAppBtn{display:none!important}
+  .mobile-bottom-nav{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    padding:4px 2px calc(4px + env(safe-area-inset-bottom))!important}
+  .mobile-nav-item{min-width:0!important;min-height:52px!important;padding:4px 1px!important;
+    font-size:10.5px!important;gap:1px!important}
+  .mobile-nav-item .mobile-nav-icon{font-size:18px!important;line-height:1.15}
+  .mobile-nav-item span:last-child{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .content{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}
+}
+@media(max-width:380px){
+  .header-title{font-size:12px!important}
+  .header-actions .jacc-lang button{padding:4px!important;font-size:10.5px}
+  .mobile-nav-item{font-size:10px!important}
+}
