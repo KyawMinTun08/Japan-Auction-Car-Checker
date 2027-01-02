@@ -170,3 +170,30 @@ body{background:linear-gradient(180deg,#eaf0fa,#f3f6fc)!important}
 .jacc-grade.good{background:#e11d3f!important;color:#fff!important}
 .tab.active{color:#e11d3f!important;border-bottom-color:#e11d3f!important}
 .nav-item.active{background:rgba(225,29,63,.22)!important;border-color:rgba(225,29,63,.55)!important}
+
+/* Login compact fix (2027-01-02): on phones the login card filled the
+   whole screen oversized, the MEMBERS ONLY stamp (top:-18px) was clipped
+   by the overlay top edge, and the absolute language toggle overlapped
+   the centred logo. Compact paddings/fonts, reserve top room for the
+   stamp, and move the toggle into its own row above the logo. */
+@media(max-width:800px){
+  .login-bg{padding:calc(34px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom))!important;overflow-y:auto!important}
+  .login-card{width:calc(100% - 8px)!important;max-width:420px!important;margin:auto!important;padding:14px 18px 18px!important}
+  .login-stamp{top:-14px!important;font-size:9px!important;padding:5px 12px!important}
+  .jacc-lang-login{position:static!important;display:flex!important;width:max-content;margin:0 0 10px auto}
+  .jacc-lang-login button{font-size:11px!important;padding:4px 8px!important;min-height:28px!important}
+  .login-logo{margin-bottom:12px!important}
+  .login-mark{width:44px!important;height:44px!important;margin-bottom:8px!important}
+  .login-title{font-size:16px!important}
+  .login-sub{font-size:9px!important;margin-top:4px!important}
+  .login-field{margin-bottom:10px!important}
+  .login-label{font-size:10px!important;margin-bottom:5px!important}
+  .login-input{padding:10px 44px 10px 12px!important;font-size:14px!important}
+  .login-remember{margin:8px 0 10px!important;padding:8px 10px!important}
+  .login-remember-control{font-size:11px!important;line-height:1.55!important}
+  .login-remember-note,.login-remember-status{font-size:10px!important;line-height:1.55!important}
+  .login-btn{padding:11px!important;font-size:13px!important}
+  .login-hint{font-size:11px!important;line-height:1.55!important}
+  .login-divider{margin:10px 0!important;font-size:11px!important}
+  .login-google-block{margin-top:10px!important}
+}
