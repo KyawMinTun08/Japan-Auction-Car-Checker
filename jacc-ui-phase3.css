@@ -58,3 +58,23 @@ button.member-payment-method.jacc-pay-card.active{outline:3px solid rgba(15,32,6
 .jacc-pay-card.aya .jacc-pay-scan{color:#a51d24}
 .jacc-pay-share{margin-left:8px}
 @media(max-width:420px){.jacc-pay-name{font-size:18px}.jacc-pay-scan{padding:9px 11px}}
+
+/* Payment card text contrast — index.html inline `.member-payment-method span{color:var(--brand)}`
+   loads after this sheet and turned card text red; scoped !important wins it back. */
+button.member-payment-method.jacc-pay-card{color:#fff!important}
+button.member-payment-method.jacc-pay-card.wave{color:#173a6b!important}
+.jacc-pay-card.kpay .jacc-pay-name,.jacc-pay-card.cb .jacc-pay-name,.jacc-pay-card.aya .jacc-pay-name,.jacc-pay-card.cbspecial .jacc-pay-name,
+.jacc-pay-card.kpay .jacc-pay-acct strong,.jacc-pay-card.cb .jacc-pay-acct strong,.jacc-pay-card.aya .jacc-pay-acct strong,.jacc-pay-card.cbspecial .jacc-pay-acct strong{color:#fff!important}
+.jacc-pay-card.kpay .jacc-pay-acct small,.jacc-pay-card.cb .jacc-pay-acct small,.jacc-pay-card.aya .jacc-pay-acct small,.jacc-pay-card.cbspecial .jacc-pay-acct small{color:rgba(255,255,255,.75)!important;opacity:1!important}
+.jacc-pay-card.wave .jacc-pay-name,.jacc-pay-card.wave .jacc-pay-acct strong{color:#173a6b!important}
+.jacc-pay-card.wave .jacc-pay-acct small{color:rgba(23,58,107,.75)!important;opacity:1!important}
+.jacc-pay-card .jacc-pay-scan{background:#fff!important;color:#0b4f8a!important}
+.jacc-pay-card.wave .jacc-pay-scan{background:#1763b6!important;color:#fff!important}
+.jacc-pay-card.aya .jacc-pay-scan{color:#a51d24!important}
+button.member-payment-method.jacc-pay-card:hover,button.member-payment-method.jacc-pay-card.active{color:#fff!important}
+button.member-payment-method.jacc-pay-card.wave:hover,button.member-payment-method.jacc-pay-card.wave.active{color:#173a6b!important}
+.jacc-pay-card.kpay:hover,.jacc-pay-card.kpay.active{background:linear-gradient(135deg,#0b5fa5,#083f73)!important}
+.jacc-pay-card.wave:hover,.jacc-pay-card.wave.active{background:linear-gradient(135deg,#ffe45c,#ffd21f)!important}
+.jacc-pay-card.cb:hover,.jacc-pay-card.cb.active{background:linear-gradient(135deg,#1477c9,#0b4f8a)!important}
+.jacc-pay-card.aya:hover,.jacc-pay-card.aya.active{background:linear-gradient(135deg,#c1272d,#8f171d)!important}
+.jacc-pay-card.cbspecial:hover,.jacc-pay-card.cbspecial.active{background:linear-gradient(135deg,#0f2040,#1477c9)!important}
