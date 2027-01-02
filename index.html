@@ -62,8 +62,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Noto+Sans+Myanmar:wght@400;500;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
-<link rel="stylesheet" href="jacc-ui-phase12.css?v=2027.01.02-2">
-<link rel="stylesheet" href="jacc-ui-phase3.css?v=2027.01.02-2">
+<link rel="stylesheet" href="jacc-ui-phase12.css?v=2027.01.02-3">
+<link rel="stylesheet" href="jacc-ui-phase3.css?v=2027.01.02-3">
 <style>
 :root{--brand:#C8102E;--brand-2:#9F0E26;--brand-3:#7A0A1D;--brand-soft:#FEF2F4;--brand-glow:rgba(200,16,46,0.14);--ink-1:#0A0E1A;--ink-2:#1C1917;--ink-3:#44403C;--ink-4:#78716C;--ink-5:#A8A29E;--bg:#F4F1EC;--surface:#FFFFFF;--surface-2:#FAFAF7;--surface-3:#F0EDE7;--line:#E7E5E4;--line-soft:#F0EDE7;--line-strong:#D6D3D1;--ok:#15803D;--ok-soft:#DCFCE7;--warn:#B45309;--warn-soft:#FEF3C7;--bad:#B91C1C;--bad-soft:#FEE2E2;--info:#1D4ED8;--info-soft:#DBEAFE;--gold:#B45309;--r-sm:6px;--r-md:10px;--r-lg:14px;--r-xl:20px;--sh-sm:0 1px 2px rgba(28,25,23,.04),0 1px 1px rgba(28,25,23,.03);--sh-md:0 4px 12px rgba(28,25,23,.06),0 1px 3px rgba(28,25,23,.04);--sh-lg:0 12px 32px rgba(28,25,23,.10),0 4px 8px rgba(28,25,23,.04);--sh-brand:0 8px 24px rgba(200,16,46,.20);--sidebar-w:240px;--header-h:60px;--font-sans:'Outfit','Noto Sans Myanmar',-apple-system,BlinkMacSystemFont,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,monospace}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1176,7 +1176,7 @@ function showUpdateBanner(worker){waitingServiceWorker=worker;document.getElemen
 async function registerServiceWorker(){
   if(!('serviceWorker' in navigator))return;
   try{
-    const reg=await navigator.serviceWorker.register('./sw.js?v=2027.01.02-2',{scope:'./'});
+    const reg=await navigator.serviceWorker.register('./sw.js?v=2027.01.02-3',{scope:'./'});
     if(reg.waiting&&navigator.serviceWorker.controller)showUpdateBanner(reg.waiting);
     reg.addEventListener('updatefound',()=>{const worker=reg.installing;if(!worker)return;worker.addEventListener('statechange',()=>{if(worker.state==='installed'&&navigator.serviceWorker.controller)showUpdateBanner(worker);});});
     let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloading)return;reloading=true;location.reload();});
@@ -2793,7 +2793,7 @@ function refreshData(){
   allCars=[];init();
 }
 </script>
-<script src="jacc-ui-phase12.js?v=2027.01.02-2" defer></script>
-<script src="jacc-ui-phase3.js?v=2027.01.02-2" defer></script>
+<script src="jacc-ui-phase12.js?v=2027.01.02-3" defer></script>
+<script src="jacc-ui-phase3.js?v=2027.01.02-3" defer></script>
 </body>
 </html>

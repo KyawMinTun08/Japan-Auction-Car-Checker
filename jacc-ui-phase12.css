@@ -67,3 +67,19 @@ p,li,td,.car-body,.member-detail-value{line-height:1.7}
 .jacc-sheet td,.jacc-sheet th{padding:10px 8px;border-bottom:1px solid #e5ebf4;text-align:left;vertical-align:top}
 .jacc-close{width:100%;margin-top:16px;border:0;border-radius:14px;background:var(--jacc-red);color:#fff;font:inherit;font-weight:800;padding:13px;min-height:50px;cursor:pointer}
 @media(min-width:901px){.jacc-modal{align-items:center}.jacc-sheet{border-radius:22px}.jacc-tray{bottom:24px}}
+
+/* Top safe-area / clipping fix (2027-01-02): login card taller than the
+   WebView viewport was centred in a fixed, non-scrolling overlay, so the
+   logo and language toggle were cut off at the top edge. Make the overlay
+   scrollable, respect the top/bottom safe areas, and let auto margins
+   centre the card only when there is free space. */
+.login-bg{overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding-top:calc(28px + env(safe-area-inset-top));
+  padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.login-card{padding-top:58px}
+.jacc-lang-login{top:12px;right:12px}
+@media(max-width:800px){
+  .login-bg{align-items:flex-start;
+    padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+  .login-card{margin-top:auto;margin-bottom:auto;padding-top:58px}
+}
