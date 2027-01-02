@@ -115,3 +115,58 @@ p,li,td,.car-body,.member-detail-value{line-height:1.7}
   .header-actions .jacc-lang button{padding:4px!important;font-size:10.5px}
   .mobile-nav-item{font-size:10px!important}
 }
+
+/* Colour refresh (2027-01-02, SSB approved demo, ALL pages).
+   Audit: cream bg #F4F1EC sat 3%, white header/cards, grey-brown muted
+   #78716C — page looked dry/dull next to the new payment cards.
+   This sheet loads BEFORE index.html inline <style>, so !important is
+   deliberate and scoped. Payment cards (.jacc-pay-card, phase3.css)
+   keep provider colours — nothing below targets them. */
+:root{--jacc-navy:#0a1a38;--jacc-navy-2:#14315f;--jacc-red:#e11d3f;
+  --brand:#e11d3f!important;--brand-2:#b30f2e!important;--brand-3:#8f0a24!important;
+  --brand-soft:#ffe9ee!important;--brand-glow:rgba(225,29,63,.18)!important;
+  --bg:#eaf0fa!important;--surface-2:#eef3fc!important;--surface-3:#e3edfd!important;
+  --line:#d7e2f2!important;--line-soft:#e3edfd!important;
+  --ink-1:#0a1a38!important;--ink-3:#33486e!important;--ink-4:#5b6f92!important;--ink-5:#8496b5!important}
+body{background:linear-gradient(180deg,#eaf0fa,#f3f6fc)!important}
+.content{background:linear-gradient(180deg,#eaf0fa,#f3f6fc)!important}
+.login-bg{background:radial-gradient(ellipse at 20% 0%,rgba(225,29,63,.14),transparent 50%),radial-gradient(ellipse at 80% 100%,rgba(20,49,95,.16),transparent 50%),linear-gradient(180deg,#eaf0fa,#f3f6fc)!important}
+/* Header: navy gradient, white text */
+.header{background:linear-gradient(90deg,#0a1a38,#14315f)!important;border-bottom:0!important;
+  box-shadow:0 6px 20px rgba(10,26,56,.28)}
+.header-title{color:#fff!important}
+.header-title em{color:#ff5a6e!important}
+.header-tag{color:#aebedd!important}
+#mobileMenuBtn{background:rgba(255,255,255,.12)!important;color:#fff!important;border-color:rgba(255,255,255,.25)!important}
+.header .live-pill{background:rgba(255,255,255,.14)!important;color:#fff!important;border-color:rgba(255,255,255,.25)!important}
+.header .btn-outline{background:rgba(255,255,255,.12)!important;color:#fff!important;border-color:rgba(255,255,255,.3)!important}
+.header .btn-dark{background:rgba(255,255,255,.16)!important;color:#fff!important}
+.header .jacc-lang{background:rgba(255,255,255,.16)!important;border-color:rgba(255,255,255,.28)!important}
+.header .jacc-lang button{color:#c9d8f2!important}
+.header .jacc-lang button.on{background:#fff!important;color:#0a1a38!important}
+/* Sidebar: navy gradient + top safe-area so JACC logo clears status icons */
+.sidebar{background:linear-gradient(180deg,#0a1a38 0%,#14315f 100%)!important}
+.side-brand{padding-top:calc(22px + env(safe-area-inset-top))!important}
+.side-brand-sub{color:#aebedd!important}
+/* Bottom nav: navy, white active */
+@media(max-width:900px){
+  .mobile-bottom-nav{background:linear-gradient(180deg,#14315f,#0a1a38)!important;border-top:0!important;
+    box-shadow:0 -8px 24px rgba(10,26,56,.35)!important}
+  .mobile-nav-item{color:#aebedd!important}
+  .mobile-nav-item.active{color:#fff!important;background:rgba(225,29,63,.85)!important}
+}
+/* Cards + buttons: depth, brighter red */
+.card{border:1px solid #dbe6f5!important;box-shadow:0 10px 24px rgba(15,42,84,.10)!important}
+.btn-primary{background:linear-gradient(135deg,#e11d3f,#b30f2e)!important;color:#fff!important;
+  box-shadow:0 6px 14px rgba(225,29,63,.35)!important}
+.car-card{border:1px solid #dbe6f5!important;border-top:4px solid #e11d3f!important;
+  box-shadow:0 10px 24px rgba(15,42,84,.14)!important}
+.car-price{color:#e11d3f!important}
+.car-model{color:#0a1a38!important}
+/* Coloured spec chips (year/colour/location cycle) + red grade badge */
+.car-spec{background:#e3edfd!important;color:#14315f!important;font-weight:700}
+.car-spec:nth-of-type(2n){background:#ffe3e8!important;color:#a30f2c!important}
+.car-spec:nth-of-type(3n){background:#dcf5e5!important;color:#13713a!important}
+.jacc-grade.good{background:#e11d3f!important;color:#fff!important}
+.tab.active{color:#e11d3f!important;border-bottom-color:#e11d3f!important}
+.nav-item.active{background:rgba(225,29,63,.22)!important;border-color:rgba(225,29,63,.55)!important}
