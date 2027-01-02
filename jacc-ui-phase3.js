@@ -480,3 +480,107 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* Payment cards: TapX-style redesign of existing KPay/Wave/CB methods.
+   Logos are repo assets (assets/payment-logos/*.svg, embedded raster, no hotlink).
+   Existing backend QR API + login-only flow untouched. AYA Pay is NOT shown:
+   no account data yet and bot/OCR does not support it. */
+(function () {
+  'use strict';
+  var PROVIDERS = {
+    kpay: { name: 'KBZPay', logo: 'assets/payment-logos/kbzpay.svg' },
+    wave: { name: 'WavePay', logo: 'assets/payment-logos/wavepay.svg' },
+    cb: { name: 'CB Pay', logo: 'assets/payment-logos/cbpay.svg' }
+    /* aya: { name: 'AYA Pay', logo: 'assets/payment-logos/ayapay.svg' } — enable only after account data + bot/OCR support */
+  };
+  var T = {
+    my: { account: 'ACCOUNT NAME', scan: 'Scan QR', share: 'Share', copied: 'Copy လုပ်ပြီးပြီ', tap: 'QR ကြည့်ရန် နှိပ်ပါ' },
+    en: { account: 'ACCOUNT NAME', scan: 'Scan QR', share: 'Share', copied: 'Copied', tap: 'Tap to view QR' },
+    zh: { account: '账户名称', scan: '扫码', share: '分享', copied: '已复制', tap: '点击查看二维码' }
+  };
+  function lang() { var l = 'my'; try { l = localStorage.getItem('jacc_lang') || 'my'; } catch (e) {} return T[l] ? l : 'my'; }
+  function t(k) { return T[lang()][k] || T.en[k] || k; }
+  function methodsFor(container) {
+    try {
+      if (container.closest && container.closest('#googlePendingOverlay')) return (typeof googlePaymentMethods !== 'undefined' && Array.isArray(googlePaymentMethods)) ? googlePaymentMethods : [];
+      return (typeof memberPaymentMethods !== 'undefined' && Array.isArray(memberPaymentMethods)) ? memberPaymentMethods : [];
+    } catch (e) { return []; }
+  }
+  function enhance() {
+    document.querySelectorAll('.member-payment-methods').forEach(function (container) {
+      container.classList.add('jacc-pay-cards');
+      var methods = methodsFor(container);
+      container.querySelectorAll('[data-payment-method]').forEach(function (btn) {
+        var key = String(btn.getAttribute('data-payment-method') || '').toLowerCase();
+        var prov = PROVIDERS[key];
+        if (!prov) return;
+        btn.classList.add('jacc-pay-card', key);
+        var info = methods.find(function (m) { return String(m.key || '').toLowerCase() === key; });
+        var acct = info ? (info.owner || info.name || '') : '';
+        if (!btn.dataset.jaccPayCard) {
+          btn.dataset.jaccPayCard = '1';
+          btn.innerHTML = '<span class="jacc-pay-top"><img class="jacc-pay-logo" alt="' + prov.name + ' logo" src="' + prov.logo + '"><span class="jacc-pay-name">' + prov.name + '</span></span>' +
+            '<span class="jacc-pay-bottom"><span class="jacc-pay-acct"><small data-jacc-pay-account-label></small><strong data-jacc-pay-account></strong></span><span class="jacc-pay-scan" data-jacc-pay-scan></span></span>';
+          btn.addEventListener('click', function () {
+            setTimeout(function () {
+              var details = container.parentElement && container.parentElement.querySelector('.member-payment-details');
+              if (details && !details.hidden && details.scrollIntoView) details.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 350);
+          });
+        }
+        var label = btn.querySelector('[data-jacc-pay-account-label]');
+        var acctEl = btn.querySelector('[data-jacc-pay-account]');
+        var scan = btn.querySelector('[data-jacc-pay-scan]');
+        if (label) label.textContent = t('account');
+        if (acctEl) acctEl.textContent = acct || t('tap');
+        if (scan) scan.textContent = t('scan');
+      });
+    });
+    addShare('memberPaymentQrSave', 'member');
+    addShare('googlePaymentQrSave', 'google');
+  }
+  function shareQr(kind) {
+    var blob = null, numberEl = null, statusFn = null;
+    try {
+      if (kind === 'google') { blob = (typeof googlePaymentQrBlob !== 'undefined') ? googlePaymentQrBlob : null; numberEl = document.getElementById('googlePaymentNumber'); statusFn = (typeof setGooglePaymentQrStatus === 'function') ? setGooglePaymentQrStatus : null; }
+      else { blob = (typeof memberPaymentQrBlob !== 'undefined') ? memberPaymentQrBlob : null; numberEl = document.getElementById('memberPaymentNumber'); statusFn = (typeof setMemberPaymentQrStatus === 'function') ? setMemberPaymentQrStatus : null; }
+    } catch (e) {}
+    var number = numberEl ? String(numberEl.textContent || '').trim() : '';
+    function fallbackCopy() {
+      if (number && number !== '—' && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(number).then(function () { if (statusFn) statusFn(t('copied'), 'ok'); }).catch(function () {});
+      }
+    }
+    if (blob && navigator.share) {
+      var ext = String(blob.type || 'image/jpeg').split('/')[1] || 'jpg';
+      var file = null;
+      try { file = new File([blob], 'jacc-payment-qr.' + ext, { type: blob.type || 'image/jpeg' }); } catch (e) {}
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file], title: 'JACC Payment QR' }).catch(function () {});
+        return;
+      }
+      navigator.share({ title: 'JACC Payment', text: number }).catch(function () { fallbackCopy(); });
+      return;
+    }
+    fallbackCopy();
+  }
+  function addShare(saveId, kind) {
+    var save = document.getElementById(saveId);
+    if (!save || !save.parentElement) return;
+    var id = saveId + 'Share';
+    var btn = document.getElementById(id);
+    if (!btn) {
+      btn = document.createElement('button');
+      btn.type = 'button'; btn.id = id;
+      btn.className = 'btn btn-outline btn-sm jacc-pay-share';
+      btn.addEventListener('click', function () { shareQr(kind); });
+      save.parentElement.insertBefore(btn, save.nextSibling);
+    }
+    btn.textContent = t('share');
+    btn.disabled = !!save.disabled;
+  }
+  function init() { enhance(); setInterval(enhance, 2000); }
+  window.JACCPaymentCards = { enhance: enhance, shareQr: shareQr, providers: PROVIDERS };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
