@@ -21,3 +21,16 @@
 .jacc3-expiry.urgent{background:#ffe0e2;color:#b51f2a}
 .jacc3-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:13000;background:#13233f;color:#fff;border-radius:13px;padding:11px 16px;max-width:90vw;text-align:center;line-height:1.65}
 @media(max-width:600px){.jacc3-grid{grid-template-columns:1fr 1fr}.jacc3-actions{flex-direction:column}}
+
+/* Request panel under More */
+.jacc3-req-card{background:var(--surface,#fff);border:1px solid var(--line,#e0e7f2);border-radius:18px;padding:18px 16px;box-shadow:0 4px 16px rgba(16,42,82,.06);line-height:1.75;max-width:640px;margin:0 auto;box-sizing:border-box}
+.jacc3-req-title{font-size:21px;margin:2px 0 6px;color:var(--ink-1,#13233f)}
+.jacc3-req-sub{margin:0 0 14px;color:var(--ink-4,#64748f);font-size:14px}
+.jacc3-req-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.jacc3-req-mode{padding:12px 8px;border:1px solid #d8dee8;border-radius:12px;background:#fff;font:inherit;font-weight:700;color:#14213d;cursor:pointer;min-height:48px}
+.jacc3-req-mode.on{background:#c1272d;border-color:#c1272d;color:#fff}
+.jacc3-req-label{display:block;font-size:13px;font-weight:700;margin-top:4px}
+.jacc3-req-input{width:100%;box-sizing:border-box;margin:6px 0 12px;padding:12px;border:1px solid #d8dee8;border-radius:10px;font:inherit;background:#fff;color:#14213d}
+.jacc3-req-input.invalid{border-color:#c1272d;outline:2px solid rgba(193,39,45,.25)}
+.jacc3-req-submit{width:100%;padding:14px;border:0;border-radius:12px;background:#0f2040;color:#fff;font:inherit;font-weight:800;cursor:pointer;min-height:52px}
+.jacc3-req-note{font-size:12.5px;color:var(--ink-4,#64748f);margin:10px 0 0}
