@@ -34,3 +34,25 @@
 .jacc3-req-input.invalid{border-color:#c1272d;outline:2px solid rgba(193,39,45,.25)}
 .jacc3-req-submit{width:100%;padding:14px;border:0;border-radius:12px;background:#0f2040;color:#fff;font:inherit;font-weight:800;cursor:pointer;min-height:52px}
 .jacc3-req-note{font-size:12.5px;color:var(--ink-4,#64748f);margin:10px 0 0}
+
+/* Payment cards (TapX-style) — logos served from repo assets, no hotlinking */
+.member-payment-methods.jacc-pay-cards{display:grid;grid-template-columns:1fr;gap:12px;margin:12px 0}
+button.member-payment-method.jacc-pay-card{display:block;width:100%;box-sizing:border-box;text-align:left;border:0;border-radius:18px;padding:16px;color:#fff;cursor:pointer;font:inherit;box-shadow:0 8px 20px rgba(16,42,82,.14);transition:transform .16s ease,box-shadow .16s ease}
+button.member-payment-method.jacc-pay-card:hover{transform:translateY(-1px)}
+button.member-payment-method.jacc-pay-card.active{outline:3px solid rgba(15,32,64,.55);outline-offset:2px}
+.jacc-pay-card.kpay{background:linear-gradient(135deg,#0b5fa5,#083f73)}
+.jacc-pay-card.wave{background:linear-gradient(135deg,#ffe45c,#ffd21f);color:#173a6b}
+.jacc-pay-card.cb{background:linear-gradient(135deg,#1477c9,#0b4f8a)}
+.jacc-pay-card.aya{background:linear-gradient(135deg,#c1272d,#8f171d)}
+.jacc-pay-top{display:flex;align-items:center;gap:12px;min-width:0}
+.jacc-pay-logo{width:46px;height:46px;border-radius:11px;background:#fff;object-fit:cover;flex:0 0 46px}
+.jacc-pay-name{font-size:20px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jacc-pay-bottom{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-top:16px;min-width:0}
+.jacc-pay-acct{min-width:0}
+.jacc-pay-acct small{display:block;font-size:11px;letter-spacing:1px;opacity:.75;font-weight:700}
+.jacc-pay-acct strong{display:block;font-size:15px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jacc-pay-scan{flex:0 0 auto;background:#fff;color:#0b4f8a;padding:10px 14px;border-radius:10px;font-weight:850;font-size:13px}
+.jacc-pay-card.wave .jacc-pay-scan{background:#1763b6;color:#fff}
+.jacc-pay-card.aya .jacc-pay-scan{color:#a51d24}
+.jacc-pay-share{margin-left:8px}
+@media(max-width:420px){.jacc-pay-name{font-size:18px}.jacc-pay-scan{padding:9px 11px}}
