@@ -241,8 +241,8 @@
       nav = document.createElement('div');
       nav.className = 'nav-item'; nav.id = 'nav-request';
       nav.setAttribute('role', 'button'); nav.setAttribute('tabindex', '0');
-      var places = document.getElementById('nav-places');
-      if (places && places.parentNode) places.parentNode.insertBefore(nav, places.nextSibling);
+      var member = document.getElementById('nav-member');
+      if (member && member.parentNode) member.parentNode.insertBefore(nav, member.nextSibling);
       else sidebar.appendChild(nav);
       nav.addEventListener('click', openRequest);
       nav.addEventListener('keydown', function (e) {
@@ -307,8 +307,7 @@
     }
     return '<div class="jacc3-head">' + esc(t('insight')) + '</div>' + body +
       '<div class="jacc3-actions">' +
-      '<button type="button" class="jacc3-btn primary" data-jacc3="request">' + esc(t('request')) + '</button>' +
-      '<button type="button" class="jacc3-btn" data-jacc3="calc">' + esc(t('calc')) + '</button></div>' +
+      '<button type="button" class="jacc3-btn primary" data-jacc3="calc">' + esc(t('calc')) + '</button></div>' +
       '<div class="jacc3-meta">' + esc(t('estimateNote')) + '</div>';
   }
   function enhanceDetail() {
@@ -325,31 +324,8 @@
     panel.setAttribute('data-chassis', key);
     panel.setAttribute('data-lang', lang());
     panel.innerHTML = panelHtml(car);
-    panel.querySelector('[data-jacc3="request"]').addEventListener('click', function () { requestCar(car); });
     panel.querySelector('[data-jacc3="calc"]').addEventListener('click', function () { openCalc(car); });
     result.appendChild(panel);
-  }
-  function enhanceCards(root) {
-    (root || document).querySelectorAll('.car-card:not([data-jacc3])').forEach(function (card) {
-      var btn = card.querySelector('[onclick*="goLookup"]');
-      if (!btn) return;
-      var m = String(btn.getAttribute('onclick') || '').match(/goLookup\('([^']*)'\)/);
-      if (!m) return;
-      card.setAttribute('data-jacc3', '1');
-      var chassis = m[1];
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'jacc3-btn primary jacc3-card-btn';
-      b.textContent = t('request');
-      b.setAttribute('data-jacc3-request', chassis);
-      b.addEventListener('click', function (ev) {
-        ev.stopPropagation();
-        var car = carsData().find(function (c) {
-          return String(c.chassis || '').toUpperCase() === chassis.toUpperCase();
-        }) || { chassis: chassis };
-        requestCar(car);
-      });
-      (card.querySelector('.car-body') || card).appendChild(b);
-    });
   }
   /* ---- Saved-search in-page alert (local only) ---- */
   function userKey() {
@@ -452,7 +428,7 @@
   }
   var lastCarsLen = -1;
   function tick() {
-    enhanceDetail(); enhanceCards(document); injectAlertToggle(); injectExpiry(); injectRequest();
+    enhanceDetail(); injectAlertToggle(); injectExpiry(); injectRequest();
     var n = carsData().length;
     if (n !== lastCarsLen) { lastCarsLen = n; if (n > 0) checkAlerts(); }
   }
@@ -467,7 +443,6 @@
       if (e.target && e.target.closest && e.target.closest('.jacc-lang button')) {
         setTimeout(function () {
           document.querySelectorAll('.jacc3-panel').forEach(function (p) { p.remove(); });
-          document.querySelectorAll('[data-jacc3-request]').forEach(function (b) { b.textContent = t('request'); });
           var tg = document.querySelector('.jacc3-alert-toggle');
           if (tg) tg.remove();
           tick();
