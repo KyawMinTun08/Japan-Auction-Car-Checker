@@ -44,6 +44,8 @@ button.member-payment-method.jacc-pay-card.active{outline:3px solid rgba(15,32,6
 .jacc-pay-card.wave{background:linear-gradient(135deg,#ffe45c,#ffd21f);color:#173a6b}
 .jacc-pay-card.cb{background:linear-gradient(135deg,#1477c9,#0b4f8a)}
 .jacc-pay-card.aya{background:linear-gradient(135deg,#c1272d,#8f171d)}
+.jacc-pay-card.cbspecial{background:linear-gradient(135deg,#0f2040,#1477c9)}
+.jacc-pay-bank-head{font-size:15px;font-weight:850;margin:6px 0 -2px;color:var(--ink-1,#14213d)}
 .jacc-pay-top{display:flex;align-items:center;gap:12px;min-width:0}
 .jacc-pay-logo{width:46px;height:46px;border-radius:11px;background:#fff;object-fit:cover;flex:0 0 46px}
 .jacc-pay-name{font-size:20px;font-weight:850;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

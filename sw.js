@@ -1,7 +1,7 @@
 // JACC PWA Service Worker
-// Version 2027.01.02-paycards-v23
+// Version 2027.01.02-aya-cbspecial-v24
 const CACHE_PREFIX = 'jacc-';
-const CACHE_NAME = 'jacc-2027.01.02-paycards-v23';
+const CACHE_NAME = 'jacc-2027.01.02-aya-cbspecial-v24';
 const BASE_PATH = '/Japan-Auction-Car-Checker';
 const APP_SHELL = [
   BASE_PATH + '/',
@@ -10,10 +10,10 @@ const APP_SHELL = [
   BASE_PATH + '/icon-192.png',
   BASE_PATH + '/icon-512.png',
   BASE_PATH + '/jdm-config.js',
-  BASE_PATH + '/jacc-ui-phase12.css?v=2027.01.02-6',
-  BASE_PATH + '/jacc-ui-phase3.css?v=2027.01.02-6',
-  BASE_PATH + '/jacc-ui-phase12.js?v=2027.01.02-6',
-  BASE_PATH + '/jacc-ui-phase3.js?v=2027.01.02-6',
+  BASE_PATH + '/jacc-ui-phase12.css?v=2027.01.02-7',
+  BASE_PATH + '/jacc-ui-phase3.css?v=2027.01.02-7',
+  BASE_PATH + '/jacc-ui-phase12.js?v=2027.01.02-7',
+  BASE_PATH + '/jacc-ui-phase3.js?v=2027.01.02-7',
   BASE_PATH + '/phase2/website_device_binding.js',
   BASE_PATH + '/assets/brand-logos/Toyota.svg',
   BASE_PATH + '/assets/brand-logos/Honda.svg',
@@ -25,7 +25,8 @@ const APP_SHELL = [
   BASE_PATH + '/assets/brand-logos/Volkswagen.svg',
   BASE_PATH + '/assets/payment-logos/kbzpay.svg',
   BASE_PATH + '/assets/payment-logos/wavepay.svg',
-  BASE_PATH + '/assets/payment-logos/cbpay.svg'
+  BASE_PATH + '/assets/payment-logos/cbpay.svg',
+  BASE_PATH + '/assets/payment-logos/ayapay.svg'
 ];
 
 self.addEventListener('install', event => {

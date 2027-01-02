@@ -38,7 +38,7 @@ logger = logging.getLogger(__name__)
 
 MAX_UPLOAD_BYTES = 8 * 1024 * 1024
 ALLOWED_MIME_TYPES = {"image/jpeg", "image/png", "image/webp"}
-ALLOWED_METHODS = {"kpay", "wave", "cb"}
+ALLOWED_METHODS = {"kpay", "wave", "cb", "aya", "cbspecial"}
 GOOGLE_MEMBER_ID_PREFIX = "G_"
 
 
@@ -279,7 +279,7 @@ class GoogleMemberPaymentHttp:
         if str(session.get("status", "")).lower() != "ok":
             return self._json(request, {"status": "error", "code": session.get("message", "WEB_ACCESS_REQUIRED")}, 401)
         methods = []
-        for method in ("kpay", "wave", "cb"):
+        for method in ("kpay", "wave", "cb", "aya", "cbspecial"):
             info = self.payment_method_info.get(method, {})
             methods.append(
                 {
