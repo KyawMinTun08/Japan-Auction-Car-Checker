@@ -16,7 +16,15 @@
       copyFail:'Request စာကို copy လုပ်ပါ',
       alertToggle:'ကားအသစ် in-page alert', alertNote:'JACC ဖွင့်ချိန်မှာပဲ စစ်ပြမယ် (push notification မဟုတ်ပါ)',
       newMatch:'Saved search နဲ့ ကိုက်တဲ့ ကားအသစ်', cars:'စီး',
-      expiry:'Member ကျန်', days:'ရက်', expired:'Member ကုန်ဆုံးပြီ' },
+      expiry:'Member ကျန်', days:'ရက်', expired:'Member ကုန်ဆုံးပြီ',
+      reqNav:'Car Request', reqTitle:'More › ကား Request တင်ရန်',
+      reqSub:'ကားတွေ့ပြီးသားဖြစ်ဖြစ်၊ မတွေ့သေးဖြစ်ဖြစ် ဒီကနေ တိုက်ရိုက်တင်နိုင်ပါတယ်။',
+      reqFound:'ကားတွေ့ပြီးသား', reqWant:'ကားရှာပေးရန်',
+      reqChassis:'Chassis / Model', reqCity:'ပို့ရမယ့်မြို့',
+      reqWanted:'လိုချင်တဲ့ကား', reqBudgetCity:'Budget + မြို့',
+      reqSubmit:'Telegram Bot မှာ Request တင်ရန် →',
+      reqNote:'နှိပ်လိုက်ရင် အချက်အလက် copy ကူးပြီး bot ပွင့်လာမယ်။ Bot ထဲမှာ paste လုပ်ပြီး ပို့ရုံပဲ။',
+      reqNeedFound:'Chassis / Model အရင် ထည့်ပါ', reqNeedWant:'လိုချင်တဲ့ကား အရင် ထည့်ပါ' },
     en: { insight:'Price insight', similar:'similar cars', median:'Median', range:'Range',
       last90:'last 90 days', allRecords:'all records', yearNear:'year ±2',
       strong:'Strong estimate', medium:'Medium estimate', weak:'Weak estimate',
@@ -27,7 +35,15 @@
       copyFail:'Copy this request text',
       alertToggle:'New-car in-page alert', alertNote:'Checked when you open JACC (not a push notification)',
       newMatch:'New cars matching your saved search', cars:'cars',
-      expiry:'Member', days:'days left', expired:'Membership expired' },
+      expiry:'Member', days:'days left', expired:'Membership expired',
+      reqNav:'Car Request', reqTitle:'More › Request a car',
+      reqSub:'Request a car you found, or tell us the car you want us to find.',
+      reqFound:'I found a car', reqWant:'Find me a car',
+      reqChassis:'Chassis / Model', reqCity:'Delivery city',
+      reqWanted:'Car you want', reqBudgetCity:'Budget + city',
+      reqSubmit:'Submit request in Telegram Bot →',
+      reqNote:'This copies your request and opens the bot. Paste it there and send.',
+      reqNeedFound:'Enter the chassis / model first', reqNeedWant:'Enter the car you want first' },
     zh: { insight:'价格分析', similar:'同类车', median:'中位价', range:'区间',
       last90:'最近90天', allRecords:'全部记录', yearNear:'年份 ±2',
       strong:'估算可靠', medium:'估算中等', weak:'估算较弱',
@@ -38,7 +54,15 @@
       copyFail:'请复制此申请文本',
       alertToggle:'新车页面内提醒', alertNote:'打开 JACC 时检查（不是推送通知）',
       newMatch:'符合收藏搜索的新车', cars:'辆',
-      expiry:'会员剩余', days:'天', expired:'会员已过期' }
+      expiry:'会员剩余', days:'天', expired:'会员已过期',
+      reqNav:'申请车辆', reqTitle:'更多 › 申请车辆',
+      reqSub:'已找到车辆，或告诉我们您想找的车，都可在此提交。',
+      reqFound:'已找到车辆', reqWant:'帮我找车',
+      reqChassis:'车架号 / 车型', reqCity:'送达城市',
+      reqWanted:'想要的车辆', reqBudgetCity:'预算 + 城市',
+      reqSubmit:'在 Telegram 机器人提交 →',
+      reqNote:'点击后将复制申请并打开机器人，粘贴后发送即可。',
+      reqNeedFound:'请先输入车架号 / 车型', reqNeedWant:'请先输入想要的车辆' }
   };
   function lang() {
     var l = 'my';
@@ -110,13 +134,139 @@
     var el = document.createElement('div'); el.className = 'jacc3-toast'; el.textContent = msg;
     document.body.appendChild(el); setTimeout(function () { el.remove(); }, 3200);
   }
-  function requestCar(car) {
-    var text = requestText(car);
+  function copyAndOpen(text) {
     function open() { window.open(BOT, '_blank', 'noopener'); }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(function () { toast(t('copied')); open(); },
         function () { window.prompt(t('copyFail'), text); open(); });
     } else { window.prompt(t('copyFail'), text); open(); }
+  }
+  function requestCar(car) { copyAndOpen(requestText(car)); }
+  /* ---- Request panel under More (sidebar) ---- */
+  /* Pure: build /carrequest text. mode 'found'|'want'; returns null if main field empty. */
+  function buildRequestText(mode, main, extra) {
+    main = String(main || '').trim(); extra = String(extra || '').trim();
+    if (!main) return null;
+    var lines = ['/carrequest'];
+    if (mode === 'want') {
+      lines.push('Wanted: ' + main);
+      if (extra) lines.push('Budget/City: ' + extra);
+    } else {
+      lines.push('Chassis/Model: ' + main);
+      if (extra) lines.push('City: ' + extra);
+    }
+    return lines.join('\n');
+  }
+  function requestPanelHtml(state) {
+    state = state || {};
+    var mode = state.mode === 'want' ? 'want' : 'found';
+    function field(id, label, val, ph) {
+      return '<label class="jacc3-req-label" for="' + id + '">' + esc(label) + '</label>' +
+        '<input class="jacc3-req-input" id="' + id + '" type="text" value="' + esc(val || '') +
+        '" placeholder="' + esc(ph || '') + '" autocomplete="off">';
+    }
+    return '<div class="jacc3-req-card">' +
+      '<h2 class="jacc3-req-title">' + esc(t('reqTitle')) + '</h2>' +
+      '<p class="jacc3-req-sub">' + esc(t('reqSub')) + '</p>' +
+      '<div class="jacc3-req-modes">' +
+      '<button type="button" class="jacc3-req-mode' + (mode === 'found' ? ' on' : '') +
+        '" data-jacc3-req-mode="found">' + esc(t('reqFound')) + '</button>' +
+      '<button type="button" class="jacc3-req-mode' + (mode === 'want' ? ' on' : '') +
+        '" data-jacc3-req-mode="want">' + esc(t('reqWant')) + '</button></div>' +
+      '<div data-jacc3-req-pane="found"' + (mode === 'found' ? '' : ' hidden') + '>' +
+        field('jacc3ReqFoundMain', t('reqChassis'), state.foundMain, 'GRS210-6007724 · Crown 2014') +
+        field('jacc3ReqFoundCity', t('reqCity'), state.foundCity, '') +
+        '<button type="button" class="jacc3-req-submit" data-jacc3-req-submit="found">' +
+          esc(t('reqSubmit')) + '</button></div>' +
+      '<div data-jacc3-req-pane="want"' + (mode === 'want' ? '' : ' hidden') + '>' +
+        field('jacc3ReqWantMain', t('reqWanted'), state.wantMain, 'Alphard 2002–2004 · Pearl White · 3.0') +
+        field('jacc3ReqWantExtra', t('reqBudgetCity'), state.wantExtra, '') +
+        '<button type="button" class="jacc3-req-submit" data-jacc3-req-submit="want">' +
+          esc(t('reqSubmit')) + '</button></div>' +
+      '<p class="jacc3-req-note">' + esc(t('reqNote')) + '</p></div>';
+  }
+  function readRequestState(panel) {
+    function v(id) { var el = panel.querySelector('#' + id); return el ? el.value : ''; }
+    var on = panel.querySelector('[data-jacc3-req-mode].on');
+    return { mode: on ? on.getAttribute('data-jacc3-req-mode') : 'found',
+      foundMain: v('jacc3ReqFoundMain'), foundCity: v('jacc3ReqFoundCity'),
+      wantMain: v('jacc3ReqWantMain'), wantExtra: v('jacc3ReqWantExtra') };
+  }
+  function wireRequestPanel(panel) {
+    panel.querySelectorAll('[data-jacc3-req-mode]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var mode = b.getAttribute('data-jacc3-req-mode');
+        panel.querySelectorAll('[data-jacc3-req-mode]').forEach(function (x) {
+          x.classList.toggle('on', x === b);
+        });
+        panel.querySelectorAll('[data-jacc3-req-pane]').forEach(function (pane) {
+          pane.hidden = pane.getAttribute('data-jacc3-req-pane') !== mode;
+        });
+      });
+    });
+    panel.querySelectorAll('[data-jacc3-req-submit]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var mode = b.getAttribute('data-jacc3-req-submit');
+        var st = readRequestState(panel);
+        var main = mode === 'want' ? st.wantMain : st.foundMain;
+        var extra = mode === 'want' ? st.wantExtra : st.foundCity;
+        var text = buildRequestText(mode, main, extra);
+        if (!text) {
+          var input = panel.querySelector(mode === 'want' ? '#jacc3ReqWantMain' : '#jacc3ReqFoundMain');
+          if (input) { input.classList.add('invalid'); input.setAttribute('aria-invalid', 'true'); input.focus(); }
+          toast(t(mode === 'want' ? 'reqNeedWant' : 'reqNeedFound'), 'err');
+          return;
+        }
+        copyAndOpen(text);
+      });
+    });
+    panel.querySelectorAll('.jacc3-req-input').forEach(function (input) {
+      input.addEventListener('input', function () {
+        input.classList.remove('invalid'); input.removeAttribute('aria-invalid');
+      });
+    });
+  }
+  function openRequest() {
+    if (typeof switchTab === 'function') switchTab('request');
+    var more = document.querySelector('[data-mobile-more]');
+    if (more) { more.classList.add('active'); more.setAttribute('aria-current', 'page'); }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function injectRequest() {
+    var sidebar = document.getElementById('sidebar');
+    var content = document.querySelector('.content');
+    if (!sidebar || !content) return;
+    var nav = document.getElementById('nav-request');
+    if (!nav) {
+      nav = document.createElement('div');
+      nav.className = 'nav-item'; nav.id = 'nav-request';
+      nav.setAttribute('role', 'button'); nav.setAttribute('tabindex', '0');
+      var places = document.getElementById('nav-places');
+      if (places && places.parentNode) places.parentNode.insertBefore(nav, places.nextSibling);
+      else sidebar.appendChild(nav);
+      nav.addEventListener('click', openRequest);
+      nav.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openRequest(); }
+      });
+    }
+    var navLabel = '📩 ' + t('reqNav');
+    if (nav.getAttribute('data-lang') !== lang()) {
+      nav.innerHTML = '<span class="icon">📩</span><span>' + esc(t('reqNav')) + '</span>';
+      nav.setAttribute('data-lang', lang());
+      nav.setAttribute('aria-label', navLabel);
+    }
+    var panel = document.getElementById('tab-request');
+    if (!panel) {
+      panel = document.createElement('div');
+      panel.className = 'tab-content'; panel.id = 'tab-request';
+      content.appendChild(panel);
+    }
+    if (panel.getAttribute('data-lang') !== lang()) {
+      var state = panel.querySelector('.jacc3-req-card') ? readRequestState(panel) : {};
+      panel.innerHTML = requestPanelHtml(state);
+      panel.setAttribute('data-lang', lang());
+      wireRequestPanel(panel);
+    }
   }
   function openCalc(car) {
     var input = document.getElementById('estimatePrice');
@@ -302,7 +452,7 @@
   }
   var lastCarsLen = -1;
   function tick() {
-    enhanceDetail(); enhanceCards(document); injectAlertToggle(); injectExpiry();
+    enhanceDetail(); enhanceCards(document); injectAlertToggle(); injectExpiry(); injectRequest();
     var n = carsData().length;
     if (n !== lastCarsLen) { lastCarsLen = n; if (n > 0) checkAlerts(); }
   }
@@ -326,7 +476,7 @@
     });
     setInterval(tick, 4000);
   }
-  window.JACCPhase3 = { insight: insight, requestText: requestText, matchSaved: matchSaved, median: median };
+  window.JACCPhase3 = { insight: insight, requestText: requestText, matchSaved: matchSaved, median: median, buildRequestText: buildRequestText };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
