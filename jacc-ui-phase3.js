@@ -483,20 +483,21 @@
 
 /* Payment cards: TapX-style redesign of existing KPay/Wave/CB methods.
    Logos are repo assets (assets/payment-logos/*.svg, embedded raster, no hotlink).
-   Existing backend QR API + login-only flow untouched. AYA Pay is NOT shown:
-   no account data yet and bot/OCR does not support it. */
+   Existing backend QR API + login-only flow untouched. AYA Pay + CB Bank
+   Current Special (Bank section) added 2027-01-02 with SSB account data. */
 (function () {
   'use strict';
   var PROVIDERS = {
     kpay: { name: 'KBZPay', logo: 'assets/payment-logos/kbzpay.svg' },
     wave: { name: 'WavePay', logo: 'assets/payment-logos/wavepay.svg' },
-    cb: { name: 'CB Pay', logo: 'assets/payment-logos/cbpay.svg' }
-    /* aya: { name: 'AYA Pay', logo: 'assets/payment-logos/ayapay.svg' } — enable only after account data + bot/OCR support */
+    cb: { name: 'CB Pay', logo: 'assets/payment-logos/cbpay.svg' },
+    aya: { name: 'AYA Pay', logo: 'assets/payment-logos/ayapay.svg' },
+    cbspecial: { name: 'CB Bank Current Special', logo: 'assets/payment-logos/cbpay.svg', bank: true }
   };
   var T = {
-    my: { account: 'ACCOUNT NAME', scan: 'Scan QR', share: 'Share', copied: 'Copy လုပ်ပြီးပြီ', tap: 'QR ကြည့်ရန် နှိပ်ပါ' },
-    en: { account: 'ACCOUNT NAME', scan: 'Scan QR', share: 'Share', copied: 'Copied', tap: 'Tap to view QR' },
-    zh: { account: '账户名称', scan: '扫码', share: '分享', copied: '已复制', tap: '点击查看二维码' }
+    my: { account: 'ACCOUNT NAME', scan: 'Scan QR', share: 'Share', copied: 'Copy လုပ်ပြီးပြီ', tap: 'QR ကြည့်ရန် နှိပ်ပါ', bank: 'Bank' },
+    en: { account: 'ACCOUNT NAME', scan: 'Scan QR', share: 'Share', copied: 'Copied', tap: 'Tap to view QR', bank: 'Bank' },
+    zh: { account: '账户名称', scan: '扫码', share: '分享', copied: '已复制', tap: '点击查看二维码', bank: '银行' }
   };
   function lang() { var l = 'my'; try { l = localStorage.getItem('jacc_lang') || 'my'; } catch (e) {} return T[l] ? l : 'my'; }
   function t(k) { return T[lang()][k] || T.en[k] || k; }
@@ -531,6 +532,12 @@
         var label = btn.querySelector('[data-jacc-pay-account-label]');
         var acctEl = btn.querySelector('[data-jacc-pay-account]');
         var scan = btn.querySelector('[data-jacc-pay-scan]');
+        if (prov.bank && !btn.previousElementSibling?.classList?.contains('jacc-pay-bank-head')) {
+          var head = document.createElement('div');
+          head.className = 'jacc-pay-bank-head';
+          head.textContent = t('bank');
+          container.insertBefore(head, btn);
+        }
         if (label) label.textContent = t('account');
         if (acctEl) acctEl.textContent = acct || t('tap');
         if (scan) scan.textContent = t('scan');
